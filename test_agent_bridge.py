@@ -28,6 +28,18 @@ class AgentBridgeTests(unittest.TestCase):
         self.assertEqual(len(agent_bridge.PROFILES), agent_bridge.MAX_AGENTS_PER_ORDER)
         self.assertEqual(set(agent_bridge.PROFILES), {"fx_ai", "business_parallel", "fx_research"})
 
+    def test_workspace_write_probe_leaves_no_artifact(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            agent_bridge.verify_workspace_write(root)
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_operating_state_does_not_confuse_monitoring_with_development(self) -> None:
+        self.assertEqual(agent_bridge.operating_state("running"), "開発中")
+        self.assertEqual(agent_bridge.operating_state("completed"), "完了")
+        self.assertEqual(agent_bridge.operating_state("gated", True), "承認待ち")
+        self.assertEqual(agent_bridge.operating_state("gated", False), "障害停止")
+
 
 if __name__ == "__main__":
     unittest.main()

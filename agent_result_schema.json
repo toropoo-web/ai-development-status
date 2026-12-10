@@ -7,7 +7,11 @@
     "changed_files",
     "tests",
     "blockers",
-    "gates_preserved"
+    "gates_preserved",
+    "next_step",
+    "auto_continue",
+    "user_action_required",
+    "user_action"
   ],
   "properties": {
     "status": {
@@ -40,6 +44,18 @@
     },
     "gates_preserved": {
       "type": "boolean"
+    },
+    "next_step": {
+      "type": "string"
+    },
+    "auto_continue": {
+      "type": "boolean"
+    },
+    "user_action_required": {
+      "type": "boolean"
+    },
+    "user_action": {
+      "type": "string"
     }
   }
 }

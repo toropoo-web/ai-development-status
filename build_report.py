@@ -42,9 +42,17 @@ def bullets(items: list[str]) -> str:
 
 
 def render_system(system: dict[str, Any]) -> str:
+    runtime = system.get("runtime", {})
     lines = [
         f"## {system['name']}",
         f"- Status: `{system['status']}`",
+        f"- Operating state: `{runtime.get('operating_state', '指示待ち')}`",
+        f"- Current step: {runtime.get('current_step', system['restart'])}",
+        f"- Last activity: {runtime.get('last_activity_at', 'Not recorded')}",
+        f"- Next step: {runtime.get('next_step', system['restart'])}",
+        f"- Automatic continuation: `{str(runtime.get('auto_continue', False)).lower()}`",
+        f"- User operation required: `{str(runtime.get('user_action_required', False)).lower()}`",
+        f"- User operation: {runtime.get('user_action') or 'None'}",
         f"- Canonical source: `{system['canonical']}`",
         f"- Latest phase: {system['phase']}",
         f"- Savepoint: {system['savepoint']}",
