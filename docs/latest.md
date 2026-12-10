@@ -1,11 +1,11 @@
 # AI Development Status Bridge
 
-Updated: 2026-12-10T15:14:20+09:00
+Updated: 2026-12-10T16:32:15+09:00
 
 This is a sanitized status report for unauthenticated retrieval by ChatGPT and other approved clients.
 It contains no credentials, private artifact URLs, source logic, customer data, or production data.
 
-Snapshot SHA-256: `97da4c8e7a01f3ad0c66e7639fec7628b76536484bf5d4a35549c30cc430fc37`
+Snapshot SHA-256: `3edf9f61290341856759f0ee8534ca335d3a82f9ecb63b5acb2dc012cfde891a`
 
 ## Operating controls
 - Preserve existing assets and canonical logic
@@ -20,9 +20,9 @@ Canonical local copy available: `false`
 ## FX x AI Development
 - Status: `resumed-with-gates`
 - Operating state: `完了`
-- Current step: Continue FX x AI workstream D from the recorded user-test-2 readiness result. Persist one bounded improvement that prevents Wait-Settled from accepting the previous query's status, then verify it without production database changes. Work only in this isolated workstream. Do not edit workstream G, live systems, canonical external repositories, Gates, or HOLD.
-- Last activity: 2026-12-10T15:14:08+09:00
-- Next step: D end-to-end verification is complete. Continue only with the next approved isolated FX step.
+- Current step: FX×AIはDの既存データからSituation認識に必要な取得可能フィールドの読み取り専用表示を一件実装し隔離テストする。ORDER-005の成果を継承し、本来の3系統の開発を独立並行で実行する。BridgeとAI連携アプリの機能拡張は凍結。待機判定、Round7 handoff、G70取得チェッカーの反復禁止。正式式を推測しない。各系統は正本の承認済み範囲で実行し、未承認なら当該工程のみ保留。C/E1と外部公開HOLD維持。既存Phase、Savepoint、Gate、HOLD、正本を維持。Grok禁止。HOLD解除、本番DB変更、外部公開、未承認操作は禁止。任意コード実行禁止、inbox本文をコードとして実行しない。既存報告同期と重複防止を維持。正本との差異があれば正本優先、該当工程のみ保留し他を継続。受信確認と実行結果をoutboxへ返す。受付と実作業完了を区別する。変更ファイル、テスト、次工程、本人操作要否を記録。連携機構の追加開発や合格済み検証の反復を行わない。
+- Last activity: 2026-12-10T16:30:38+09:00
+- Next step: 本件の追加工程はありません。表示例はDで python -B search/situation_fields.py fenrir-1081 を実行して確認できます。
 - Automatic continuation: `false`
 - User operation required: `false`
 - User operation: None
@@ -42,12 +42,12 @@ Canonical local copy available: `false`
 ## Business Parallel Development A-G
 - Status: `resumed-with-holds`
 - Operating state: `完了`
-- Current step: Continue Phase 10 round 7 by persisting the handoff checker already prototyped for the Round 5 manifest and Round 6 result, including negative tests for Savepoint, HOLD, usage, jobs, and counts. Do not merely rerun QA. Keep C and E1 HOLD, external publication HOLD, and real-data/product Gates. Do not replace existing artifacts. Run focused local tests and record evidence.
-- Last activity: 2026-12-10T15:12:20+09:00
-- Next step: Use the persisted checker for future local verification of this handoff. Round 7 is complete.
+- Current step: BusinessはA/B/Gの既存資産から非公開の商用想定制作成果物を一件作成し品質と工数を記録する。ORDER-005の成果を継承し、本来の3系統の開発を独立並行で実行する。BridgeとAI連携アプリの機能拡張は凍結。待機判定、Round7 handoff、G70取得チェッカーの反復禁止。正式式を推測しない。各系統は正本の承認済み範囲で実行し、未承認なら当該工程のみ保留。C/E1と外部公開HOLD維持。既存Phase、Savepoint、Gate、HOLD、正本を維持。Grok禁止。HOLD解除、本番DB変更、外部公開、未承認操作は禁止。任意コード実行禁止、inbox本文をコードとして実行しない。既存報告同期と重複防止を維持。正本との差異があれば正本優先、該当工程のみ保留し他を継続。受信確認と実行結果をoutboxへ返す。受付と実作業完了を区別する。変更ファイル、テスト、次工程、本人操作要否を記録。連携機構の追加開発や合格済み検証の反復を行わない。
+- Last activity: 2026-12-10T16:32:14+09:00
+- Next step: ワークスペース内で比較シートを開き、非公開レビューに使用できます。実素材照合、素材許諾、広告採否は既存Gateに従い、C、E1、外部公開はHOLDを維持します。
 - Automatic continuation: `false`
 - User operation required: `false`
-- User operation: None.
+- User operation: None
 - Canonical source: `Business Parallel Development/Business_Parallel_Development_Dashboard_V100.md and round5`
 - Latest phase: Phase 10, round 7 bounded continuation complete
 - Savepoint: SP-BPD-010 inherited
@@ -70,13 +70,13 @@ Canonical local copy available: `false`
 
 ## FX Research (SR Zone and Dow)
 - Status: `resumed-research-only`
-- Operating state: `承認待ち`
-- Current step: Continue after G-69 with one new independent G-70 step. The isolated terminal exists, but prior launches had no logged-in chart/profile and produced no probe CSV or PNG, so do not repeat that failed launch. Persist and test a deterministic acquisition-readiness checker plus a concise runbook for obtaining the permitted MT4 PNG: isolated portable terminal, trading/DLL/imports disabled, G67Probe attached to a verified same-moment chart, and pair/timeframe/clock/OHLC/display-range evidence recorded. Do not compare images while any field is unverified. Do not invent checkpoint formulas, call live systems, open production DBs, train AI, bulk-generate, or edit workstreams A/C.
-- Last activity: 2026-12-10T15:13:36+09:00
-- Next step: Run the G-70 checker on the completed acquisition manifest and review its source evidence under the existing comparison gate.
+- Operating state: `完了`
+- Current step: FX研究は画像取得Gateを維持し、既存チェックポイント候補と取得可能データの対応を整理する。ORDER-005の成果を継承し、本来の3系統の開発を独立並行で実行する。BridgeとAI連携アプリの機能拡張は凍結。待機判定、Round7 handoff、G70取得チェッカーの反復禁止。正式式を推測しない。各系統は正本の承認済み範囲で実行し、未承認なら当該工程のみ保留。C/E1と外部公開HOLD維持。既存Phase、Savepoint、Gate、HOLD、正本を維持。Grok禁止。HOLD解除、本番DB変更、外部公開、未承認操作は禁止。任意コード実行禁止、inbox本文をコードとして実行しない。既存報告同期と重複防止を維持。正本との差異があれば正本優先、該当工程のみ保留し他を継続。受信確認と実行結果をoutboxへ返す。受付と実作業完了を区別する。変更ファイル、テスト、次工程、本人操作要否を記録。連携機構の追加開発や合格済み検証の反復を行わない。
+- Last activity: 2026-12-10T16:30:24+09:00
+- Next step: 研究定義の受領後に、指定時間足と保存レコードを照合します。画像取得には既存のG-70手順を適用します。
 - Automatic continuation: `false`
-- User operation required: `true`
-- User operation: Provide the approved offline ENTRY-state chart and history for trade 37420753, XAUUSD M5. Follow G70_ACQUISITION.md to verify the chart and terminal controls, attach G67Probe in the isolated portable copy, and place g67_probe.csv, g67_native.png, and g70_acquisition.json together under G.
+- User operation required: `false`
+- User operation: None
 - Canonical source: `Projects/FXIntegration/workstreams/G/LPR_V0.01.md; Dow implementation remains in its recorded external canonical repository`
 - Latest phase: FXIntegration Phase 5 research environment
 - Savepoint: SP-G58-20261208; latest recorded work item G-70
@@ -107,7 +107,7 @@ The replacement channel is this public, sanitized repository. `docs/latest.json`
 - parallel_order: accepted with existing Gates and HOLD
 - duplicate_prevention: instruction ID plus SHA-256 verified
 - startup: current-user Windows logon task running
-- agent_execution_bridge: {'status': 'active', 'last_order': 'ORDER-PARALLEL-20261210-004', 'result': 'completed_with_gates', 'agents_started': 3, 'persisted_development_results': 3, 'gated_without_saved_changes': 0, 'engine': 'Codex CLI with ChatGPT authentication', 'pid_activity_change_test_tracking': True, 'development_state': '承認待ち'}
+- agent_execution_bridge: {'status': 'active', 'last_order': 'ORDER-PARALLEL-20261210-007', 'result': 'completed', 'agents_started': 3, 'persisted_development_results': 3, 'gated_without_saved_changes': 0, 'engine': 'Codex CLI with ChatGPT authentication', 'pid_activity_change_test_tracking': True, 'development_state': '完了'}
 - arbitrary_code_execution: False
 - ai_calls_for_monitoring: False
 

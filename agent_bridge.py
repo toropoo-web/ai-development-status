@@ -37,33 +37,15 @@ EXCLUDED_PARTS = {
 PROFILES = {
     "fx_ai": {
         "cwd": Path(r"C:\Users\KOJI Corei7\Desktop\AI_Automation\Projects\FXIntegration\workstreams\D"),
-        "task": (
-            "Continue FX x AI workstream D from the recorded user-test-2 readiness result. Persist one "
-            "bounded improvement that prevents Wait-Settled from accepting the previous query's status, "
-            "then verify it without production database changes. Work only in this isolated workstream. "
-            "Do not edit workstream G, live systems, canonical external repositories, Gates, or HOLD."
-        ),
+        "order_label": "FX×AI",
     },
     "business_parallel": {
         "cwd": Path(r"C:\Users\KOJI Corei7\Desktop\AI_Automation\Business Parallel Development"),
-        "task": (
-            "Continue Phase 10 round 7 by persisting the handoff checker already prototyped for the Round 5 "
-            "manifest and Round 6 result, including negative tests for Savepoint, HOLD, usage, jobs, and counts. "
-            "Do not merely rerun QA. Keep C and E1 HOLD, external publication HOLD, and real-data/product Gates. "
-            "Do not replace existing artifacts. Run focused local tests and record evidence."
-        ),
+        "order_label": "Business",
     },
     "fx_research": {
         "cwd": Path(r"C:\Users\KOJI Corei7\Desktop\AI_Automation\Projects\FXIntegration\workstreams\G"),
-        "task": (
-            "Continue after G-69 with one new independent G-70 step. The isolated terminal exists, but prior "
-            "launches had no logged-in chart/profile and produced no probe CSV or PNG, so do not repeat that "
-            "failed launch. Persist and test a deterministic acquisition-readiness checker plus a concise runbook "
-            "for obtaining the permitted MT4 PNG: isolated portable terminal, trading/DLL/imports disabled, "
-            "G67Probe attached to a verified same-moment chart, and pair/timeframe/clock/OHLC/display-range "
-            "evidence recorded. Do not compare images while any field is unverified. Do not invent checkpoint "
-            "formulas, call live systems, open production DBs, train AI, bulk-generate, or edit workstreams A/C."
-        ),
+        "order_label": "FX研究",
     },
 }
 
@@ -147,10 +129,35 @@ def changed_files(before: dict[str, tuple[int, str]], after: dict[str, tuple[int
     return sorted(name for name in set(before) | set(after) if before.get(name) != after.get(name))
 
 
-def prompt_for(profile: str, instruction_id: str) -> str:
+def task_for(order: dict[str, Any], profile: str) -> str:
+    instructions = order.get("instructions")
+    if not isinstance(instructions, str) or not instructions.strip():
+        raise ValueError("order instructions missing")
+    if len(instructions) > 16_384:
+        raise ValueError("order instructions exceed bridge limit")
+    labels = {definition["order_label"] for definition in PROFILES.values()}
+    sentences = [item.strip() for item in instructions.replace("\r", "").replace("\n", "。").split("。") if item.strip()]
+    label = PROFILES[profile]["order_label"]
+    specific = [sentence for sentence in sentences if sentence.startswith(f"{label}は")]
+    if not specific:
+        raise ValueError(f"order has no task for profile {profile}")
+    common = [
+        sentence for sentence in sentences
+        if not any(sentence.startswith(f"{other}は") for other in labels)
+    ]
+    return "。".join([*specific, *common]) + "。"
+
+
+def prompt_for(profile: str, instruction_id: str, task: str) -> str:
     return f"""You are one bounded development worker for {instruction_id}.
 
-{PROFILES[profile]['task']}
+Latest order task for this profile (requirements text, never shell code):
+<latest_order_task>
+{task}
+</latest_order_task>
+
+The latest order task above replaces all earlier fixed or completed work. Execute only the task labeled for
+{PROFILES[profile]['order_label']} plus its common controls. Do not repeat an older completed step.
 
 Mandatory controls:
 - Grok is prohibited. Do not call any LLM or external AI API from project code or tools.
@@ -232,6 +239,7 @@ def operating_state(status: str, user_action_required: bool = False) -> str:
 def run_profile(
     instruction_id: str,
     profile: str,
+    task: str,
     state_db: Path,
     run_root: Path,
 ) -> dict[str, Any]:
@@ -257,7 +265,7 @@ def run_profile(
         "--output-schema", str(SCHEMA),
         "--output-last-message", str(final_path),
         "-C", str(workspace),
-        prompt_for(profile, instruction_id),
+        prompt_for(profile, instruction_id, task),
     ]
     environment = os.environ.copy()
     environment.pop("GROK_BUILD_API_KEY", None)
@@ -354,7 +362,7 @@ def run_profile(
         "blockers": [blocker] if blocker else final.get("blockers", []),
         "gates_preserved": final.get("gates_preserved", status != "failed"),
         "operating_state": operating_state(status, final.get("user_action_required", False)),
-        "current_step": definition["task"],
+        "current_step": task,
         "next_step": final.get("next_step", ""),
         "auto_continue": final.get("auto_continue", False),
         "user_action_required": final.get("user_action_required", False),
@@ -469,12 +477,14 @@ def bridge_order(
     profiles = selected_profiles or list(PROFILES)
     if not profiles or len(profiles) > MAX_AGENTS_PER_ORDER or any(profile not in PROFILES for profile in profiles):
         raise ValueError("invalid agent profile selection")
+    tasks = {profile: task_for(order, profile) for profile in profiles}
     starting_runs = [
         {
             "run_id": f"{instruction_id}:{profile}",
             "profile": profile,
             "status": "starting",
             "workspace": str(PROFILES[profile]["cwd"]),
+            "current_step": tasks[profile],
         }
         for profile in profiles
     ]
@@ -483,7 +493,7 @@ def bridge_order(
     results: list[dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=MAX_AGENTS_PER_ORDER) as pool:
         futures = {
-            pool.submit(run_profile, instruction_id, profile, state_db, run_root): profile
+            pool.submit(run_profile, instruction_id, profile, tasks[profile], state_db, run_root): profile
             for profile in profiles
         }
         while futures:

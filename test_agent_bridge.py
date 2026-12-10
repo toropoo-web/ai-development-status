@@ -6,11 +6,30 @@ import agent_bridge
 
 
 class AgentBridgeTests(unittest.TestCase):
+    ORDER = {
+        "instructions": (
+            "本来の3系統を実行する。"
+            "FX×AIはSituation表示を実装する。"
+            "Businessは商用想定成果物を作成する。"
+            "FX研究はチェックポイント対応を整理する。"
+            "本番DB変更は禁止。Grok禁止。"
+        )
+    }
+
     def test_prompt_has_mandatory_boundaries(self) -> None:
-        prompt = agent_bridge.prompt_for("fx_ai", "ORDER-TEST")
+        task = agent_bridge.task_for(self.ORDER, "fx_ai")
+        prompt = agent_bridge.prompt_for("fx_ai", "ORDER-TEST", task)
         self.assertIn("Grok is prohibited", prompt)
         self.assertIn("Savepoint", prompt)
         self.assertIn("production DB", prompt)
+        self.assertIn("Situation表示を実装", prompt)
+
+    def test_latest_order_replaces_fixed_completed_work(self) -> None:
+        task = agent_bridge.task_for(self.ORDER, "business_parallel")
+        self.assertIn("商用想定成果物", task)
+        self.assertNotIn("Situation表示", task)
+        self.assertNotIn("チェックポイント対応", task)
+        self.assertNotIn("handoff checker", agent_bridge.prompt_for("business_parallel", "ORDER-TEST", task))
 
     def test_changed_files_are_calculated_independently(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
