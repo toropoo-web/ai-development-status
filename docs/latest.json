@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-10T13:41:01+09:00",
+  "updated_at": "2026-12-10T13:45:58+09:00",
   "policy": {
     "requested": "Common Development Policy V1.01",
     "canonical_copy_available": false,
@@ -27,15 +27,15 @@
         "E isolated installation",
         "AI training"
       ],
-      "restart": "Resume A/G isolated MT4 rendering and D user test 2. Keep B/C/E production-facing work gated.",
-      "verification": "13 saved B/C unit tests passed on 2026-12-10; known ResourceWarnings remain non-failing.",
+      "restart": "D user test 2 automated readiness passed with the single recorded G-59 alias included. Continue A isolated MT4 rendering; keep B/C/E production-facing work gated.",
+      "verification": "13 saved B/C unit tests passed. D user test 2 readiness passed all 6 search cases and closed the isolated app cleanly.",
       "status": "resumed-with-gates"
     },
     {
       "id": "business-parallel",
       "name": "Business Parallel Development A-G",
       "canonical": "Business Parallel Development/Business_Parallel_Development_Dashboard_V100.md and round5",
-      "phase": "Phase 10, round 5 completed; continuation pending",
+      "phase": "Phase 10, round 6 safe continuation started",
       "savepoint": "SP-BPD-010 inherited",
       "gate": "Production and publication gates remain LATER",
       "hold": [
@@ -53,8 +53,8 @@
         "F": "Colab OAuth and physical Windows-device gate pending",
         "G": "Permission and final advertising-quality gate pending"
       },
-      "restart": "Use round5 artifacts as the only implementation base. Prepare round 6 without changing C or E1.",
-      "verification": "A and E2 replay passed. D workflow 10/10, planning 8/8, confirmed plans 8/8, and execution 10/10 passed after Windows/Python 3.14 compatibility fixes.",
+      "restart": "Continue from round6 evidence without changing C or E1 and without crossing real-data or publication Gates.",
+      "verification": "Round 6 existing QA manifest passed 7/7: A, B, D, E2, F, G, and CTR. D execution remained 10/10.",
       "status": "resumed-with-holds"
     },
     {
@@ -62,7 +62,7 @@
       "name": "FX Research (SR Zone and Dow)",
       "canonical": "Projects/FXIntegration/workstreams/G/LPR_V0.01.md; Dow implementation remains in its recorded external canonical repository",
       "phase": "FXIntegration Phase 5 research environment",
-      "savepoint": "SP-G58-20261208; latest recorded work item G-67",
+      "savepoint": "SP-G58-20261208; latest recorded work item G-68",
       "gate": "Checkpoint definitions, time semantics, reliability, and future-data exclusion must be proven before training",
       "hold": [
         "AI training",
@@ -70,7 +70,7 @@
         "production database schema changes",
         "bulk historical rendering"
       ],
-      "restart": "Continue isolated chart-coordinate and rendering proof. Await official checkpoint IDs and Break/Round formulas.",
+      "restart": "G-68 read-only preflight confirmed that the same-moment pair and isolated MT4 PNG are still absent. Obtain those inputs before any difference image; await official checkpoint formulas.",
       "status": "resumed-research-only"
     }
   ],
