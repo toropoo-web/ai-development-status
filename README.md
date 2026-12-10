@@ -21,6 +21,22 @@ python -m unittest -v
 
 The generator uses only local Python and does not call an AI API. Before publishing, it rejects common credential patterns. Project code, private artifacts, production data, and private ChatGPT Library links are intentionally excluded.
 
+## Google Drive synchronization
+
+The Drive adapter generates both formats from `status_snapshot.json`, checks that Phase, Savepoint, Gate, HOLD, and report time match, scans generated text for secrets, uploads, and verifies SHA-256 by downloading the files again.
+
+```powershell
+python drive_sync.py --rclone-remote "gdrive:AI_Development_Status" --create-links
+```
+
+For Google Drive for Desktop or another mounted sync folder, use:
+
+```powershell
+python drive_sync.py --target-dir "G:\My Drive\AI_Development_Status"
+```
+
+No AI API is used by either route.
+
 ## Governance
 
 The bridge is not a canonical source for project logic. Each system retains its existing canonical documents, Savepoints, Gates, and HOLD conditions. Missing policy documents and external approvals are reported as unresolved instead of being inferred.

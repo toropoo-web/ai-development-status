@@ -13,6 +13,9 @@ Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cur
 5. Generate reports locally without an LLM API.
 6. Permit Cursor and OpenAI Codex as implementation clients. Grok is excluded.
 7. Support future hash/delta updates so unchanged project artifacts are not recopied or reprocessed.
+8. Reuse the same sanitized snapshot for GitHub and Google Drive outputs.
+9. Support both an rclone Google Drive remote and a locally mounted Drive synchronization folder.
+10. Verify the uploaded Markdown and JSON by SHA-256 after transfer.
 
 ## Security and publication requirements
 
@@ -37,3 +40,5 @@ Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cur
 2. Automated tests confirm report creation and secret-pattern rejection.
 3. The public GitHub URLs for `README.md`, `docs/latest.md`, and `docs/latest.json` return HTTP 200 without authentication.
 4. The generated report states that it is sanitized and does not claim that a Savepoint equals a completed product Gate.
+5. Drive synchronization proves semantic agreement for report time, Phase, Savepoint, Gate, and HOLD.
+6. Drive synchronization produces a manifest and a result record without credentials.

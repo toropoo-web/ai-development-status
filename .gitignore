@@ -1,2 +1,4 @@
 __pycache__/
 *.py[cod]
+sync_result.json
+drive_export/
