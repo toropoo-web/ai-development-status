@@ -18,6 +18,10 @@ Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cur
 10. Verify the uploaded Markdown and JSON by SHA-256 after transfer.
 11. Prefer an existing Drive for desktop directory and isolate Drive authentication failures from report generation and project development.
 12. Do not retry the shared rclone OAuth client after a provider-side rate limit; use an owner-controlled OAuth Desktop client instead.
+13. Receive allowlisted JSON instructions through Drive inbox and return sanitized JSON results through outbox.
+14. Prevent duplicate execution with instruction ID and SHA-256, reject reused IDs with changed content, and retain a local execution ledger.
+15. Start the non-AI watcher automatically after Windows logon and wait safely when Drive is not mounted.
+16. Never interpret natural-language input as executable code or dynamically extend the action allowlist.
 
 ## Security and publication requirements
 

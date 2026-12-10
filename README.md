@@ -40,6 +40,14 @@ python drive_sync.py --target-dir "G:\My Drive\AI_Development_Status"
 
 No AI API is used by either route.
 
+## Drive inbox and outbox
+
+The [inbox protocol](INBOX_PROTOCOL.md) provides non-AI polling, schema validation, allowlisted handlers, duplicate prevention, an execution ledger, and sanitized JSON results. Install the current-user logon watcher with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install_watcher.ps1
+```
+
 ## Governance
 
 The bridge is not a canonical source for project logic. Each system retains its existing canonical documents, Savepoints, Gates, and HOLD conditions. Missing policy documents and external approvals are reported as unresolved instead of being inferred.

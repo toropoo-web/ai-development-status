@@ -68,6 +68,8 @@ def build(data: dict[str, Any]) -> str:
     unresolved = bullets(data["unresolved"])
     controls = bullets(data["policy"]["applied_controls"])
     optimization = bullets(data["providers"]["usage_optimization"])
+    inbox = data["connectivity"].get("drive_inbox", {})
+    inbox_status = "\n".join(f"- {key}: {value}" for key, value in inbox.items())
     return f"""# AI Development Status Bridge
 
 Updated: {data['updated_at']}
@@ -93,6 +95,9 @@ Previous retrieval failed because:
 {causes}
 
 The replacement channel is this public, sanitized repository. `docs/latest.json` is the machine-readable view.
+
+## Drive inbox
+{inbox_status}
 
 ## AI usage policy
 Approved providers: {", ".join(data['providers']['allowed'])}

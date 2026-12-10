@@ -1,11 +1,11 @@
 # AI Development Status Bridge
 
-Updated: 2026-12-10T13:26:54+09:00
+Updated: 2026-12-10T13:41:01+09:00
 
 This is a sanitized status report for unauthenticated retrieval by ChatGPT and other approved clients.
 It contains no credentials, private artifact URLs, source logic, customer data, or production data.
 
-Snapshot SHA-256: `3469cb168b4c1fa318485659164b8e92d02fd16076b384ff6dbe7a3c555cac35`
+Snapshot SHA-256: `69558249bd8894d809e3da48d6a05284a19e3989e1c29ea8b2bcb3a3c9118a72`
 
 ## Operating controls
 - Preserve existing assets and canonical logic
@@ -79,6 +79,15 @@ Previous retrieval failed because:
 - No Google Drive reporting endpoint was configured
 
 The replacement channel is this public, sanitized repository. `docs/latest.json` is the machine-readable view.
+
+## Drive inbox
+- status: active
+- connection_test: PONG verified
+- parallel_order: accepted with existing Gates and HOLD
+- duplicate_prevention: instruction ID plus SHA-256 verified
+- startup: current-user Windows logon task running
+- arbitrary_code_execution: False
+- ai_calls_for_monitoring: False
 
 ## AI usage policy
 Approved providers: Cursor, OpenAI Codex
