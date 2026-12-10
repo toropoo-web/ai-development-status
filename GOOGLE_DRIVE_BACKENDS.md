@@ -9,6 +9,20 @@
 
 The public rclone shared OAuth client must not be retried after `403: rate_limit_exceeded`. Drive authentication failure must not block report generation, GitHub publishing, or any of the three development systems.
 
+## Active backend
+
+The active backend is Google Drive for desktop. The adapter writes to a mounted synchronization directory and verifies the bytes from that directory after writing. rclone and owner OAuth setup are retained as a HOLD fallback and are not part of the active path.
+
+This pattern is reusable by AI integration applications:
+
+1. Keep one sanitized JSON snapshot as the data contract.
+2. Derive human-readable and machine-readable views locally.
+3. Reject secrets before transfer.
+4. Verify semantic agreement for report time, Phase, Savepoint, Gate, and HOLD.
+5. Copy through a storage adapter.
+6. Read back and verify SHA-256.
+7. Isolate adapter authentication or sharing failures from project execution.
+
 ## Detection
 
 ```powershell

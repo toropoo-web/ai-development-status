@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-10T12:30:00+09:00",
+  "updated_at": "2026-12-10T13:26:54+09:00",
   "policy": {
     "requested": "Common Development Policy V1.01",
     "canonical_copy_available": false,
@@ -83,7 +83,9 @@
       "ChatGPT Library links depend on a personal account",
       "No Google Drive reporting endpoint was configured"
     ],
-    "report_channel": "Public sanitized GitHub repository",
+    "report_channel": "Public sanitized GitHub repository plus Google Drive for desktop synchronized folder",
+    "drive_desktop_sync_verified": true,
+    "rclone_status": "HOLD after shared OAuth rate limit; implementation preserved",
     "contains_secrets": false
   },
   "providers": {

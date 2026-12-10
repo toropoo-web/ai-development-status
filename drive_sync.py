@@ -15,9 +15,9 @@ import build_report
 
 
 EXPORT_NAMES = {
-    "markdown": "AI_Development_Status_latest.md",
-    "json": "AI_Development_Status_latest.json",
-    "manifest": "AI_Development_Status_sync_manifest.json",
+    "markdown": "latest.md",
+    "json": "latest.json",
+    "manifest": "sync_manifest.json",
 }
 
 
