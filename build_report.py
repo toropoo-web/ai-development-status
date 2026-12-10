@@ -50,6 +50,7 @@ def render_system(system: dict[str, Any]) -> str:
         f"- Savepoint: {system['savepoint']}",
         f"- Gate: {system['gate']}",
         f"- Restart point: {system['restart']}",
+        f"- Verification: {system.get('verification', 'No new replay was run')}",
         "- HOLD:",
         *[f"  - {item}" for item in system["hold"]],
     ]

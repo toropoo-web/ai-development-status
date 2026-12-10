@@ -1,11 +1,11 @@
 # AI Development Status Bridge
 
-Updated: 2026-12-10T12:22:00+09:00
+Updated: 2026-12-10T12:30:00+09:00
 
 This is a sanitized status report for unauthenticated retrieval by ChatGPT and other approved clients.
 It contains no credentials, private artifact URLs, source logic, customer data, or production data.
 
-Snapshot SHA-256: `81877eb2b23bb1c883291550da4dc05e0226e7e23c22ed558b1f2eb19c2070a3`
+Snapshot SHA-256: `05e79dc3677c23fba9a61aa87552eac79dc2e7c3d8d7d7e0ebf5c4a5bff53e02`
 
 ## Operating controls
 - Preserve existing assets and canonical logic
@@ -24,6 +24,7 @@ Canonical local copy available: `false`
 - Savepoint: Validation baseline SP-FXI-006; latest development preservation SP-FXI-009
 - Gate: 8 of 9 validation items passed; E-6 remains unverified. Product gates A-G remain separate.
 - Restart point: Resume A/G isolated MT4 rendering and D user test 2. Keep B/C/E production-facing work gated.
+- Verification: 13 saved B/C unit tests passed on 2026-12-10; known ResourceWarnings remain non-failing.
 - HOLD:
   - 104-image production
   - live connection and MCP
@@ -38,6 +39,7 @@ Canonical local copy available: `false`
 - Savepoint: SP-BPD-010 inherited
 - Gate: Production and publication gates remain LATER
 - Restart point: Use round5 artifacts as the only implementation base. Prepare round 6 without changing C or E1.
+- Verification: A and E2 replay passed. D workflow 10/10, planning 8/8, confirmed plans 8/8, and execution 10/10 passed after Windows/Python 3.14 compatibility fixes.
 - HOLD:
   - C until explicit restart approval
   - E1 until explicit restart approval
@@ -59,6 +61,7 @@ Canonical local copy available: `false`
 - Savepoint: SP-G58-20261208; latest recorded work item G-67
 - Gate: Checkpoint definitions, time semantics, reliability, and future-data exclusion must be proven before training
 - Restart point: Continue isolated chart-coordinate and rendering proof. Await official checkpoint IDs and Break/Round formulas.
+- Verification: No new replay was run
 - HOLD:
   - AI training
   - large-scale training data generation

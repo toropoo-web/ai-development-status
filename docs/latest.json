@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-10T12:22:00+09:00",
+  "updated_at": "2026-12-10T12:30:00+09:00",
   "policy": {
     "requested": "Common Development Policy V1.01",
     "canonical_copy_available": false,
@@ -28,6 +28,7 @@
         "AI training"
       ],
       "restart": "Resume A/G isolated MT4 rendering and D user test 2. Keep B/C/E production-facing work gated.",
+      "verification": "13 saved B/C unit tests passed on 2026-12-10; known ResourceWarnings remain non-failing.",
       "status": "resumed-with-gates"
     },
     {
@@ -53,6 +54,7 @@
         "G": "Permission and final advertising-quality gate pending"
       },
       "restart": "Use round5 artifacts as the only implementation base. Prepare round 6 without changing C or E1.",
+      "verification": "A and E2 replay passed. D workflow 10/10, planning 8/8, confirmed plans 8/8, and execution 10/10 passed after Windows/Python 3.14 compatibility fixes.",
       "status": "resumed-with-holds"
     },
     {
