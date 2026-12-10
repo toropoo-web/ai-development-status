@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-10T12:22:00+09:00",
+  "policy": {
+    "requested": "Common Development Policy V1.01",
+    "canonical_copy_available": false,
+    "applied_controls": [
+      "Preserve existing assets and canonical logic",
+      "Resume only from recorded savepoints",
+      "Keep all existing gates and holds",
+      "Exclude Grok from the supported provider set",
+      "Do not publish credentials, private data, source logic, or private artifact URLs"
+    ]
+  },
+  "systems": [
+    {
+      "id": "fx-ai",
+      "name": "FX x AI Development",
+      "canonical": "Projects/FXIntegration",
+      "phase": "Phase 3 parallel development; Phase 5 research runs in parallel",
+      "savepoint": "Validation baseline SP-FXI-006; latest development preservation SP-FXI-009",
+      "gate": "8 of 9 validation items passed; E-6 remains unverified. Product gates A-G remain separate.",
+      "hold": [
+        "104-image production",
+        "live connection and MCP",
+        "production database changes",
+        "E isolated installation",
+        "AI training"
+      ],
+      "restart": "Resume A/G isolated MT4 rendering and D user test 2. Keep B/C/E production-facing work gated.",
+      "status": "resumed-with-gates"
+    },
+    {
+      "id": "business-parallel",
+      "name": "Business Parallel Development A-G",
+      "canonical": "Business Parallel Development/Business_Parallel_Development_Dashboard_V100.md and round5",
+      "phase": "Phase 10, round 5 completed; continuation pending",
+      "savepoint": "SP-BPD-010 inherited",
+      "gate": "Production and publication gates remain LATER",
+      "hold": [
+        "C until explicit restart approval",
+        "E1 until explicit restart approval",
+        "external publication"
+      ],
+      "workstreams": {
+        "A": "Original material, labor-time, and price verification pending",
+        "B": "Physical fabric and third-party quality verification pending",
+        "C": "HOLD; preserved assets verified",
+        "D": "Field labor, address accuracy, and mobile-device verification pending",
+        "E1": "HOLD",
+        "E2": "Anonymized real trip data pending",
+        "F": "Colab OAuth and physical Windows-device gate pending",
+        "G": "Permission and final advertising-quality gate pending"
+      },
+      "restart": "Use round5 artifacts as the only implementation base. Prepare round 6 without changing C or E1.",
+      "status": "resumed-with-holds"
+    },
+    {
+      "id": "fx-research",
+      "name": "FX Research (SR Zone and Dow)",
+      "canonical": "Projects/FXIntegration/workstreams/G/LPR_V0.01.md; Dow implementation remains in its recorded external canonical repository",
+      "phase": "FXIntegration Phase 5 research environment",
+      "savepoint": "SP-G58-20261208; latest recorded work item G-67",
+      "gate": "Checkpoint definitions, time semantics, reliability, and future-data exclusion must be proven before training",
+      "hold": [
+        "AI training",
+        "large-scale training data generation",
+        "production database schema changes",
+        "bulk historical rendering"
+      ],
+      "restart": "Continue isolated chart-coordinate and rendering proof. Await official checkpoint IDs and Break/Round formulas.",
+      "status": "resumed-research-only"
+    }
+  ],
+  "connectivity": {
+    "github_cli_authenticated": true,
+    "existing_repositories_reachable": true,
+    "chatgpt_failure_causes": [
+      "Canonical project folders were local-only",
+      "Several existing repositories are private",
+      "ChatGPT Library links depend on a personal account",
+      "No Google Drive reporting endpoint was configured"
+    ],
+    "report_channel": "Public sanitized GitHub repository",
+    "contains_secrets": false
+  },
+  "providers": {
+    "allowed": [
+      "Cursor",
+      "OpenAI Codex"
+    ],
+    "excluded": [
+      "Grok"
+    ],
+    "usage_optimization": [
+      "Generate reports locally without an LLM API",
+      "Publish one compact machine-readable snapshot and one Markdown view",
+      "Use hashes and deltas for later updates",
+      "Do not duplicate project artifacts"
+    ]
+  },
+  "unresolved": [
+    "The canonical Common Development Policy V1.01 file is not present locally",
+    "Official research checkpoint IDs and formulas have not arrived",
+    "Human approval is still required for existing production, live, publication, and HOLD gates"
+  ]
+}

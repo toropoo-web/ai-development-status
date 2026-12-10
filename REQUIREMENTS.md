@@ -1,0 +1,39 @@
+# AI Integration Bridge Requirements V1.00
+
+## Purpose
+
+Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cursor, and OpenAI Codex can retrieve the current state of the three development systems without access to local files or private repositories.
+
+## Functional requirements
+
+1. Publish one human-readable Markdown status and one machine-readable JSON status.
+2. Cover FX x AI Development, Business Parallel Development A-G, and FX Research (SR Zone and Dow).
+3. Report the latest Phase, Savepoint, Gate, HOLD, restart point, connectivity result, unresolved items, and next action.
+4. Preserve project canonical sources. This bridge is an index and must never become the source of product logic.
+5. Generate reports locally without an LLM API.
+6. Permit Cursor and OpenAI Codex as implementation clients. Grok is excluded.
+7. Support future hash/delta updates so unchanged project artifacts are not recopied or reprocessed.
+
+## Security and publication requirements
+
+1. Never publish credentials, tokens, cookies, private keys, personal data, customer data, production data, private Library identifiers, or proprietary source logic.
+2. Fail generation when common secret patterns are detected.
+3. Publish only the sanitized snapshot in this repository.
+4. Keep production, live-connection, publication, and project-specific HOLD gates unchanged.
+5. Treat the requested Common Development Policy V1.01 as pending until its canonical file is supplied; do not invent missing policy clauses.
+
+## Retrieval contract
+
+- Human entry point: `README.md`
+- Current report: `docs/latest.md`
+- Machine-readable report: `docs/latest.json`
+- Character encoding: UTF-8
+- Authentication required for current public report: none
+- Update authority: the local development environment after canonical-source comparison
+
+## Acceptance criteria
+
+1. `python build_report.py` completes successfully.
+2. Automated tests confirm report creation and secret-pattern rejection.
+3. The public GitHub URLs for `README.md`, `docs/latest.md`, and `docs/latest.json` return HTTP 200 without authentication.
+4. The generated report states that it is sanitized and does not claim that a Savepoint equals a completed product Gate.
