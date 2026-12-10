@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -18,6 +19,32 @@ EXPORT_NAMES = {
     "json": "AI_Development_Status_latest.json",
     "manifest": "AI_Development_Status_sync_manifest.json",
 }
+
+
+def detect_drive_desktop() -> list[str]:
+    candidates: list[Path] = []
+    configured = os.environ.get("GOOGLE_DRIVE_SYNC_DIR")
+    if configured:
+        candidates.append(Path(configured))
+    candidates.extend(
+        [
+            Path.home() / "Google Drive",
+            Path.home() / "My Drive",
+            Path.home() / "マイドライブ",
+        ]
+    )
+    if os.name == "nt":
+        for letter in "DEFGHIJKLMNOPQRSTUVWXYZ":
+            root = Path(f"{letter}:\\")
+            if root.exists():
+                candidates.extend(root / name for name in ("My Drive", "マイドライブ"))
+    unique: list[str] = []
+    for candidate in candidates:
+        if candidate.is_dir():
+            resolved = str(candidate.resolve())
+            if resolved not in unique:
+                unique.append(resolved)
+    return unique
 
 
 def sha256(data: bytes) -> str:
@@ -143,12 +170,19 @@ def sync_rclone(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publish the sanitized AI status report without an AI API")
-    target = parser.add_mutually_exclusive_group(required=True)
+    target = parser.add_mutually_exclusive_group()
     target.add_argument("--target-dir", type=Path)
     target.add_argument("--rclone-remote", help="For example: gdrive:AI_Development_Status")
+    target.add_argument("--detect-drive", action="store_true")
     parser.add_argument("--create-links", action="store_true", help="Create public Drive links after upload")
     parser.add_argument("--result", type=Path, default=Path("sync_result.json"))
     args = parser.parse_args()
+
+    if args.detect_drive:
+        print(json.dumps({"drive_sync_directories": detect_drive_desktop()}, ensure_ascii=False, indent=2))
+        return
+    if not args.target_dir and not args.rclone_remote:
+        parser.error("one of --target-dir, --rclone-remote, or --detect-drive is required")
 
     with tempfile.TemporaryDirectory() as directory:
         staging = Path(directory)

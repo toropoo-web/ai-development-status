@@ -16,6 +16,8 @@ Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cur
 8. Reuse the same sanitized snapshot for GitHub and Google Drive outputs.
 9. Support both an rclone Google Drive remote and a locally mounted Drive synchronization folder.
 10. Verify the uploaded Markdown and JSON by SHA-256 after transfer.
+11. Prefer an existing Drive for desktop directory and isolate Drive authentication failures from report generation and project development.
+12. Do not retry the shared rclone OAuth client after a provider-side rate limit; use an owner-controlled OAuth Desktop client instead.
 
 ## Security and publication requirements
 

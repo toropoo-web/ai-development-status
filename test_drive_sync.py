@@ -1,7 +1,9 @@
 import copy
 import json
+import os
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import build_report
@@ -41,6 +43,11 @@ class DriveSyncTests(unittest.TestCase):
     def test_generated_secret_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             drive_sync.assert_text_sanitized("access_token=abcdefghijk123456")
+
+    def test_configured_drive_directory_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.dict(os.environ, {"GOOGLE_DRIVE_SYNC_DIR": directory}):
+                self.assertIn(str(Path(directory).resolve()), drive_sync.detect_drive_desktop())
 
 
 if __name__ == "__main__":

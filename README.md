@@ -25,8 +25,11 @@ The generator uses only local Python and does not call an AI API. Before publish
 
 The Drive adapter generates both formats from `status_snapshot.json`, checks that Phase, Savepoint, Gate, HOLD, and report time match, scans generated text for secrets, uploads, and verifies SHA-256 by downloading the files again.
 
+Backend selection and owner OAuth setup: [Google Drive Backend Policy](GOOGLE_DRIVE_BACKENDS.md).
+
 ```powershell
-python drive_sync.py --rclone-remote "gdrive:AI_Development_Status" --create-links
+python drive_sync.py --detect-drive
+python drive_sync.py --rclone-remote "gdrive_custom:AI_Development_Status" --create-links
 ```
 
 For Google Drive for Desktop or another mounted sync folder, use:
