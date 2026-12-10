@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import subprocess
 import sys
 import time
 from contextlib import closing, contextmanager
@@ -86,10 +87,21 @@ def validate_policy(message: dict[str, Any], action: str) -> None:
             if message.get(key) is not False:
                 raise ValueError(f"echo_ack requires {key}=false")
     elif action == "parallel_resume":
-        text = message.get("instructions", "")
-        required = ("Grok禁止", "HOLD解除", "本番DB変更", "未承認操作は禁止")
-        if not isinstance(text, str) or not all(item in text for item in required):
-            raise ValueError("legacy parallel order does not preserve all required safety boundaries")
+        text = message.get("instructions")
+        if isinstance(text, str):
+            required = ("Grok禁止", "HOLD解除", "本番DB変更", "未承認操作は禁止")
+            if not all(item in text for item in required):
+                raise ValueError("legacy parallel order does not preserve all required safety boundaries")
+        else:
+            if (
+                message.get("mode") != "execute"
+                or message.get("target") != "all"
+                or not isinstance(message.get("payload"), dict)
+                or message.get("preserve_gates") is not True
+                or message.get("preserve_holds") is not True
+                or message.get("allow_arbitrary_code") is not False
+            ):
+                raise ValueError("structured parallel order is missing mandatory safety fields")
     elif action == "status_sync":
         if message.get("allow_project_changes") is not False or message.get("allow_ai_calls") is not False:
             raise ValueError("status_sync must prohibit project changes and AI calls")
@@ -141,6 +153,46 @@ def execute(message: dict[str, Any], action: str) -> tuple[str, dict[str, Any]]:
             },
         }
     return "completed", {"systems": snapshot_summary(), "project_changes": False, "ai_calls": False}
+
+
+def launch_agent_bridge(source: Path, drive_root: Path, state_dir: Path) -> tuple[str, dict[str, Any]]:
+    script = Path(__file__).with_name("agent_bridge.py")
+    python = Path(sys.executable)
+    pythonw = python.with_name("pythonw.exe")
+    if os.name == "nt" and pythonw.is_file():
+        python = pythonw
+    log_dir = state_dir / "bridge_logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = log_dir / f"{source.stem}.log"
+    command = [
+        str(python),
+        str(script),
+        "--order-file", str(source),
+        "--drive-root", str(drive_root),
+        "--state-dir", str(state_dir),
+    ]
+    creationflags = 0
+    if os.name == "nt":
+        creationflags = subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+    with log_path.open("ab") as log:
+        process = subprocess.Popen(
+            command,
+            cwd=Path(__file__).resolve().parent,
+            stdin=subprocess.DEVNULL,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            creationflags=creationflags,
+        )
+    return "agent_bridge_started", {
+        "execution": "External Codex coordinator started; acceptance is not development completion.",
+        "coordinator_pid": process.pid,
+        "engine": "codex-cli",
+        "profiles": list(("fx_ai", "business_parallel", "fx_research")),
+        "state_updates": f"AGENT-{source.stem}-STATUS.json",
+        "final_result": f"AGENT-{source.stem}-FINAL.json",
+        "arbitrary_code_from_inbox": False,
+        "grok_used": False,
+    }
 
 
 def connect_state(path: Path) -> sqlite3.Connection:
@@ -218,7 +270,10 @@ def process_file(source: Path, outbox: Path, state_db: Path) -> str:
             (identifier, source_hash, source.name, action, "processing", received_at),
         )
 
-    status, result = execute(message, action)
+    if action == "parallel_resume":
+        status, result = launch_agent_bridge(source, outbox.parent, state_db.parent)
+    else:
+        status, result = execute(message, action)
     completed_at = now()
     result_name = f"RESULT-{identifier}.json"
     envelope = {

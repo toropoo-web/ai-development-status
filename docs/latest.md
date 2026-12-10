@@ -1,11 +1,11 @@
 # AI Development Status Bridge
 
-Updated: 2026-12-10T13:45:58+09:00
+Updated: 2026-12-10T14:47:08+09:00
 
 This is a sanitized status report for unauthenticated retrieval by ChatGPT and other approved clients.
 It contains no credentials, private artifact URLs, source logic, customer data, or production data.
 
-Snapshot SHA-256: `ec354da72918715a160096041a10acfa367f994f335c77738ece0be2f9e07d08`
+Snapshot SHA-256: `a9a3824d090c75dd8cc8ea8c53cfc069b57e45bee3f60d4d7ae5f2b95a85836a`
 
 ## Operating controls
 - Preserve existing assets and canonical logic
@@ -58,9 +58,9 @@ Canonical local copy available: `false`
 - Status: `resumed-research-only`
 - Canonical source: `Projects/FXIntegration/workstreams/G/LPR_V0.01.md; Dow implementation remains in its recorded external canonical repository`
 - Latest phase: FXIntegration Phase 5 research environment
-- Savepoint: SP-G58-20261208; latest recorded work item G-68
+- Savepoint: SP-G58-20261208; latest recorded work item G-69
 - Gate: Checkpoint definitions, time semantics, reliability, and future-data exclusion must be proven before training
-- Restart point: G-68 read-only preflight confirmed that the same-moment pair and isolated MT4 PNG are still absent. Obtain those inputs before any difference image; await official checkpoint formulas.
+- Restart point: G-69 Agent gate confirmed that the Collector hash is unchanged and isolated MT4 PNG is absent. Obtain a verified same-moment input before comparison; await official checkpoint formulas.
 - Verification: No new replay was run
 - HOLD:
   - AI training
@@ -86,6 +86,7 @@ The replacement channel is this public, sanitized repository. `docs/latest.json`
 - parallel_order: accepted with existing Gates and HOLD
 - duplicate_prevention: instruction ID plus SHA-256 verified
 - startup: current-user Windows logon task running
+- agent_execution_bridge: {'status': 'active', 'last_order': 'ORDER-PARALLEL-20261210-003', 'result': 'completed_with_gates', 'agents_started': 3, 'persisted_development_results': 1, 'gated_without_saved_changes': 2, 'engine': 'Codex CLI with ChatGPT authentication', 'pid_activity_change_test_tracking': True}
 - arbitrary_code_execution: False
 - ai_calls_for_monitoring: False
 

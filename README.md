@@ -48,6 +48,8 @@ The [inbox protocol](INBOX_PROTOCOL.md) provides non-AI polling, schema validati
 powershell -ExecutionPolicy Bypass -File .\install_watcher.ps1
 ```
 
+Accepted parallel orders use the [Agent Execution Bridge](AGENT_EXECUTION_BRIDGE.md). Agent start, running, and final development results are reported separately.
+
 ## Governance
 
 The bridge is not a canonical source for project logic. Each system retains its existing canonical documents, Savepoints, Gates, and HOLD conditions. Missing policy documents and external approvals are reported as unresolved instead of being inferred.

@@ -22,6 +22,10 @@ Provide one low-cost, provider-neutral reporting path through which ChatGPT, Cur
 14. Prevent duplicate execution with instruction ID and SHA-256, reject reused IDs with changed content, and retain a local execution ledger.
 15. Start the non-AI watcher automatically after Windows logon and wait safely when Drive is not mounted.
 16. Never interpret natural-language input as executable code or dynamically extend the action allowlist.
+17. Start three independent bounded development agents for an accepted parallel order and keep project workspaces separate.
+18. Distinguish acceptance, Agent start, running, completed, gated, failed, and timed-out states.
+19. Record coordinator/Agent PIDs, timestamps, activity, changed files, tests, exit codes, and blockers.
+20. Enforce per-order Agent count, runtime, log-size, duplicate, sandbox, retry, and provider restrictions.
 
 ## Security and publication requirements
 

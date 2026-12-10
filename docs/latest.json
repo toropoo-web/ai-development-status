@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-10T13:45:58+09:00",
+  "updated_at": "2026-12-10T14:47:08+09:00",
   "policy": {
     "requested": "Common Development Policy V1.01",
     "canonical_copy_available": false,
@@ -62,7 +62,7 @@
       "name": "FX Research (SR Zone and Dow)",
       "canonical": "Projects/FXIntegration/workstreams/G/LPR_V0.01.md; Dow implementation remains in its recorded external canonical repository",
       "phase": "FXIntegration Phase 5 research environment",
-      "savepoint": "SP-G58-20261208; latest recorded work item G-68",
+      "savepoint": "SP-G58-20261208; latest recorded work item G-69",
       "gate": "Checkpoint definitions, time semantics, reliability, and future-data exclusion must be proven before training",
       "hold": [
         "AI training",
@@ -70,7 +70,7 @@
         "production database schema changes",
         "bulk historical rendering"
       ],
-      "restart": "G-68 read-only preflight confirmed that the same-moment pair and isolated MT4 PNG are still absent. Obtain those inputs before any difference image; await official checkpoint formulas.",
+      "restart": "G-69 Agent gate confirmed that the Collector hash is unchanged and isolated MT4 PNG is absent. Obtain a verified same-moment input before comparison; await official checkpoint formulas.",
       "status": "resumed-research-only"
     }
   ],
@@ -92,6 +92,16 @@
       "parallel_order": "accepted with existing Gates and HOLD",
       "duplicate_prevention": "instruction ID plus SHA-256 verified",
       "startup": "current-user Windows logon task running",
+      "agent_execution_bridge": {
+        "status": "active",
+        "last_order": "ORDER-PARALLEL-20261210-003",
+        "result": "completed_with_gates",
+        "agents_started": 3,
+        "persisted_development_results": 1,
+        "gated_without_saved_changes": 2,
+        "engine": "Codex CLI with ChatGPT authentication",
+        "pid_activity_change_test_tracking": true
+      },
       "arbitrary_code_execution": false,
       "ai_calls_for_monitoring": false
     },

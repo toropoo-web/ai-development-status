@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import inbox_watcher
 
@@ -98,11 +99,29 @@ class InboxWatcherTests(unittest.TestCase):
                 "instructions": "Grok禁止。HOLD解除、本番DB変更、未承認操作は禁止。",
             },
         )
-        counts = inbox_watcher.scan_once(self.root, self.state)
+        with patch.object(
+            inbox_watcher,
+            "launch_agent_bridge",
+            return_value=("agent_bridge_started", {"coordinator_pid": 123, "grok_used": False}),
+        ):
+            counts = inbox_watcher.scan_once(self.root, self.state)
         self.assertEqual(counts["processed"], 1)
         result = json.loads((self.root / "outbox" / "RESULT-ORDER-1.json").read_text(encoding="utf-8"))
-        self.assertTrue(result["result"]["boundaries"]["holds_preserved"])
-        self.assertFalse(result["result"]["integration_work"]["arbitrary_code_execution"])
+        self.assertEqual(result["status"], "agent_bridge_started")
+        self.assertEqual(result["result"]["coordinator_pid"], 123)
+
+    def test_structured_parallel_schema_is_accepted(self) -> None:
+        message = {
+            "instruction_id": "ORDER-STRUCTURED-1",
+            "action": "parallel_resume",
+            "mode": "execute",
+            "target": "all",
+            "payload": {"fx_ai": "bounded outcome"},
+            "preserve_gates": True,
+            "preserve_holds": True,
+            "allow_arbitrary_code": False,
+        }
+        inbox_watcher.validate_policy(message, "parallel_resume")
 
 
 if __name__ == "__main__":
