@@ -238,13 +238,8 @@ def process_file(source: Path, outbox: Path, state_db: Path) -> str:
         raise ValueError("instruction must be UTF-8 JSON") from error
     if not isinstance(message, dict):
         raise ValueError("instruction root must be an object")
-    reject_unsafe_shape(message)
     identifier = instruction_id(message)
     source_hash = digest(raw)
-    action = classify(message)
-    validate_policy(message, action)
-    received_at = now()
-
     with closing(connect_state(state_db)) as state, state:
         previous = state.execute(
             "SELECT source_sha256,status,result_name FROM instruction WHERE instruction_id=?",
@@ -257,12 +252,18 @@ def process_file(source: Path, outbox: Path, state_db: Path) -> str:
                     "source_instruction_id": identifier,
                     "status": "rejected_conflict",
                     "reason": "instruction ID already exists with different content",
-                    "received_at": received_at,
+                    "received_at": now(),
                     "source_sha256": source_hash,
                 }
                 atomic_json(outbox / f"RESULT-{identifier}-CONFLICT-{source_hash[:8]}.json", conflict)
                 return "conflict"
             return "duplicate"
+    reject_unsafe_shape(message)
+    action = classify(message)
+    validate_policy(message, action)
+    received_at = now()
+
+    with closing(connect_state(state_db)) as state, state:
         state.execute(
             """INSERT INTO instruction
             (instruction_id,source_sha256,source_name,action,status,received_at)
@@ -297,8 +298,31 @@ def process_file(source: Path, outbox: Path, state_db: Path) -> str:
     return status
 
 
-def rejection(source: Path, outbox: Path, error: Exception) -> None:
+def rejection(source: Path, outbox: Path, state_db: Path, error: Exception) -> None:
     safe_name = "".join(character for character in source.stem if character.isalnum() or character in "-_.")[:120]
+    try:
+        raw = source.read_bytes()
+        message = json.loads(raw.decode("utf-8"))
+        identifier = instruction_id(message)
+        action = str(message.get("action") or "unknown")
+        with closing(connect_state(state_db)) as state, state:
+            state.execute(
+                """INSERT OR IGNORE INTO instruction
+                (instruction_id,source_sha256,source_name,action,status,received_at,completed_at,result_name)
+                VALUES (?,?,?,?,?,?,?,?)""",
+                (
+                    identifier,
+                    digest(raw),
+                    source.name,
+                    action,
+                    "rejected",
+                    now(),
+                    now(),
+                    f"REJECTED-{safe_name or 'UNKNOWN'}.json",
+                ),
+            )
+    except (OSError, UnicodeError, ValueError, TypeError, json.JSONDecodeError):
+        pass
     atomic_json(
         outbox / f"REJECTED-{safe_name or 'UNKNOWN'}.json",
         {
@@ -323,7 +347,7 @@ def scan_once(drive_root: Path, state_db: Path) -> dict[str, int]:
             key = "processed" if outcome not in ("duplicate", "conflict") else outcome
             counts[key] += 1
         except Exception as error:
-            rejection(source, outbox, error)
+            rejection(source, outbox, state_db, error)
             counts["rejected"] += 1
     return counts
 

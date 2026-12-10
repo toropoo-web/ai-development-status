@@ -62,6 +62,8 @@ class InboxWatcherTests(unittest.TestCase):
         self.assertEqual(counts["rejected"], 1)
         result = json.loads((self.root / "outbox" / "REJECTED-unsafe.json").read_text(encoding="utf-8"))
         self.assertIn("forbidden", result["reason"])
+        repeated = inbox_watcher.scan_once(self.root, self.state)
+        self.assertEqual(repeated["duplicate"], 1)
 
     def test_changed_content_with_same_id_conflicts(self) -> None:
         path = self.write(
